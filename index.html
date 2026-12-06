@@ -371,6 +371,31 @@
     }
 
     /* ================= COUNTDOWN ================= */
+
+    /* TOMBOL SAVE THE DATE */
+    .btn-save-date {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 26px;
+      padding: 12px 24px;
+      background-color: var(--accent-gold);
+      color: #ffffff;
+      border-radius: 50px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(176, 141, 87, 0.35);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-save-date:hover {
+      background-color: #9a7946;
+      transform: translateY(-2px);
+    }
+    
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1090,6 +1115,18 @@
           <span class="count-label">Detik</span>
         </div>
       </div>
+
+      <!-- Tombol Save the Date ke Google Calendar -->
+      <a href="#" target="_blank" id="btn-google-calendar" class="btn-save-date ppt-anim ppt-fade-up delay-4">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        Save the Date
+      </a>
+      
     </section>
 
     <!-- 6. DETAIL ACARA -->
@@ -1485,6 +1522,24 @@
 
     if (urlParams.get('edit') === '1') {
       document.getElementById('admin-fab').style.display = 'flex';
+
+    // Buat link otomatis Google Calendar
+      const startObj = new Date(weddingData.countdownDate);
+      if (!isNaN(startObj.getTime())) {
+        const endObj = new Date(startObj.getTime() + 4 * 60 * 60 * 1000); // Durasi acara 4 jam
+        const formatGCalDate = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+        const eventTitle = encodeURIComponent(`Pernikahan ${weddingData.brideNick} & ${weddingData.groomNick}`);
+        const eventLocation = encodeURIComponent(`${weddingData.akadPlace}, ${weddingData.akadAddress}`);
+        const eventDetails = encodeURIComponent(
+          `Kami mengundang Anda untuk hadir di acara pernikahan ${weddingData.brideFull} & ${weddingData.groomFull}.\n\n` +
+          `Akad Nikah: ${weddingData.akadTime}\nResepsi: ${weddingData.resepsiTime}`
+        );
+
+        const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${eventTitle}&dates=${formatGCalDate(startObj)}/${formatGCalDate(endObj)}&details=${eventDetails}&location=${eventLocation}`;
+        const calBtn = document.getElementById('btn-google-calendar');
+        if (calBtn) calBtn.href = gCalUrl;
+      }
     }
 
     // FUNGSI PANEL ADMIN
