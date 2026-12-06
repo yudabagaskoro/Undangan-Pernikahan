@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Link Undangan & WhatsApp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f3f6f9; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-16">
+
+  <!-- Header -->
+  <header class="bg-sky-800 text-white py-6 px-4 shadow-md">
+    <div class="max-w-3xl mx-auto">
+      <p class="text-xs uppercase tracking-widest text-sky-200 mb-1">Dashboard Klien</p>
+      <h1 class="text-2xl font-bold">Generator Link Tamu & WhatsApp</h1>
+      <p class="text-xs text-sky-100 mt-1">Buat tautan undangan personal untuk setiap tamu dan kirim langsung via WhatsApp.</p>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- 1. PENGATURAN LINK DASAR & TEMPLATE PESAN -->
+    <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-base font-bold text-slate-800 border-b pb-2">1. Pengaturan Undangan & Format Pesan</h2>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Link Utama Undangan</label>
+        <input type="url" id="base-url" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-sky-600 bg-slate-50" placeholder="https://domainanda.com/ucok-butet">
+        <p class="text-[11px] text-slate-400 mt-1">Pastikan menggunakan link undangan yang sudah online (tanpa tanda <code>?to=...</code>).</p>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <label class="block text-xs font-semibold text-slate-600">Format Pesan Pengantar WhatsApp</label>
+          <button type="button" onclick="resetTemplate()" class="text-[11px] text-sky-700 hover:underline">Reset Default</button>
+        </div>
+        <textarea id="msg-template" rows="7" class="w-full px-3.5 py-2.5 text-xs leading-relaxed border border-slate-300 rounded-xl focus:outline-none focus:border-sky-600"></textarea>
+        <p class="text-[11px] text-slate-500 mt-1">
+          Gunakan kode <code class="bg-slate-100 px-1.5 py-0.5 rounded text-sky-700 font-semibold">{nama}</code> untuk posisi nama tamu dan <code class="bg-slate-100 px-1.5 py-0.5 rounded text-sky-700 font-semibold">{link}</code> untuk tautan undangan otomatis.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. INPUT DAFTAR NAMA TAMU -->
+    <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="text-base font-bold text-slate-800 border-b pb-2">2. Masukkan Daftar Nama Tamu</h2>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Ketik atau Tempel Daftar Nama (1 baris = 1 tamu)</label>
+        <textarea id="guest-input" rows="5" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-sky-600" placeholder="Contoh:&#10;Budi Santoso & Partner&#10;Dr. Rina Wijaya&#10;Keluarga Besar Bpk. Ahmad&#10;Teman-teman Alumni 2020"></textarea>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="addGuests()" class="px-5 py-2.5 rounded-xl bg-sky-700 text-white text-sm font-semibold hover:bg-sky-800 transition shadow-sm">
+          + Buat Link Tamu
+        </button>
+        <button type="button" onclick="clearAllGuests()" class="px-4 py-2.5 rounded-xl border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50 transition ml-auto">
+          Hapus Semua Daftar
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. HASIL GENERATOR LINK TAMU -->
+    <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">3. Daftar Link Siap Kirim</h2>
+          <p class="text-xs text-slate-500">Total: <span id="guest-count" class="font-bold text-sky-700">0</span> tamu</p>
+        </div>
+        <input type="text" id="search-guest" oninput="renderGuests()" placeholder="Cari nama tamu..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-sky-600 w-40 sm:w-52">
+      </div>
+
+      <div id="guest-list" class="space-y-3">
+        <!-- Daftar tamu dirender oleh JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    
+    // =====================================================================
+    // KONFIGURASI DEFAULT KLIEN (Sesuaikan per pesanan pelanggan)
+    // =====================================================================
+    const STORAGE_KEY = 'wedding_guest_generator_naomi_ethan';
+    const DEFAULT_BASE_URL = window.location.href.replace(/generator(\.html)?.*$/i, 'index.html');
+    const DEFAULT_TEMPLATE = `Kepada Yth.
+Bapak/Ibu/Saudara/i
+*{nama}*
+
+Assalamu’alaikum Warahmatullahi Wabarakatuh.
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+
+*Ucok & Butet*
+Minggu, 18 April 2027
+
+Berikut tautan undangan digital kami untuk info lengkap lokasi dan konfirmasi kehadiran:
+{link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Wassalamu’alaikum Warahmatullahi Wabarakatuh.`;
+
+    let guests = [];
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      document.getElementById('base-url').value = saved.baseUrl || DEFAULT_BASE_URL;
+      document.getElementById('msg-template').value = saved.template || DEFAULT_TEMPLATE;
+      guests = saved.guests || [];
+
+      // Simpan otomatis saat URL dasar atau template pesan diubah
+      document.getElementById('base-url').addEventListener('input', () => { saveState(); renderGuests(); });
+      document.getElementById('msg-template').addEventListener('input', saveState);
+
+      renderGuests();
+    });
+
+    function saveState() {
+      const state = {
+        baseUrl: document.getElementById('base-url').value.trim(),
+        template: document.getElementById('msg-template').value,
+        guests: guests
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function resetTemplate() {
+      if (confirm('Kembalikan teks pengantar WhatsApp ke format bawaan?')) {
+        document.getElementById('msg-template').value = DEFAULT_TEMPLATE;
+        saveState();
+      }
+    }
+
+    function addGuests() {
+      const inputEl = document.getElementById('guest-input');
+      const lines = inputEl.value.split('\n')
+        .map(name => name.trim())
+        .filter(name => name.length > 0);
+
+      if (lines.length === 0) {
+        alert('Silakan masukkan minimal satu nama tamu.');
+        return;
+      }
+
+      lines.forEach(name => {
+        guests.unshift({
+          id: Date.now() + Math.random().toString(36).substring(2, 7),
+          name: name,
+          sent: false
+        });
+      });
+
+      inputEl.value = '';
+      saveState();
+      renderGuests();
+    }
+
+    function buildPersonalLink(guestName) {
+      let base = document.getElementById('base-url').value.trim() || DEFAULT_BASE_URL;
+      // Hapus parameter query lama jika klien tidak sengaja menempelkannya
+      base = base.split('?')[0];
+      return `${base}?to=${encodeURIComponent(guestName)}`;
+    }
+
+    function buildWhatsAppMessage(guestName) {
+      const link = buildPersonalLink(guestName);
+      const tpl = document.getElementById('msg-template').value;
+      return tpl.replace(/\{nama\}/g, guestName).replace(/\{link\}/g, link);
+    }
+
+    function sendWhatsApp(id) {
+      const guest = guests.find(g => g.id === id);
+      if (!guest) return;
+
+      guest.sent = true;
+      saveState();
+      renderGuests();
+
+      const text = buildWhatsAppMessage(guest.name);
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function copyMessage(id, btn) {
+      const guest = guests.find(g => g.id === id);
+      if (!guest) return;
+
+      const text = buildWhatsAppMessage(guest.name);
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Tersalin!';
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      });
+    }
+
+    function copyOnlyLink(id, btn) {
+      const guest = guests.find(g => g.id === id);
+      if (!guest) return;
+
+      const link = buildPersonalLink(guest.name);
+      navigator.clipboard.writeText(link).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Link Tersalin!';
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      });
+    }
+
+    function deleteGuest(id) {
+      guests = guests.filter(g => g.id !== id);
+      saveState();
+      renderGuests();
+    }
+
+    function clearAllGuests() {
+      if (guests.length === 0) return;
+      if (confirm('Hapus semua daftar nama tamu?')) {
+        guests = [];
+        saveState();
+        renderGuests();
+      }
+    }
+
+    function renderGuests() {
+      const listEl = document.getElementById('guest-list');
+      const keyword = document.getElementById('search-guest').value.toLowerCase().trim();
+      const filtered = guests.filter(g => g.name.toLowerCase().includes(keyword));
+
+      document.getElementById('guest-count').textContent = guests.length;
+      listEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">Belum ada daftar tamu. Silakan ketik nama tamu di atas.</p>`;
+        return;
+      }
+
+      filtered.forEach(guest => {
+        const personalLink = buildPersonalLink(guest.name);
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-xl border ${guest.sent ? 'bg-emerald-50/40 border-emerald-200' : 'bg-slate-50 border-slate-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-3`;
+
+        card.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-sm text-slate-800 truncate"></h3>
+              ${guest.sent ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold shrink-0">Sudah Dikirim</span>' : ''}
+            </div>
+            <a href="${personalLink}" target="_blank" class="block text-[11px] text-sky-600 hover:underline truncate mt-0.5">${personalLink}</a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button type="button" onclick="sendWhatsApp('${guest.id}')" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition">
+              Kirim WhatsApp
+            </button>
+            <button type="button" onclick="copyMessage('${guest.id}', this)" class="px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-100 transition">
+              Salin Teks
+            </button>
+            <button type="button" onclick="copyOnlyLink('${guest.id}', this)" class="px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-medium hover:bg-slate-100 transition">
+              Salin Link
+            </button>
+            <button type="button" onclick="deleteGuest('${guest.id}')" title="Hapus tamu" class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition">
+              ✕
+            </button>
+          </div>
+        `;
+
+        card.querySelector('h3').textContent = guest.name;
+        listEl.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
