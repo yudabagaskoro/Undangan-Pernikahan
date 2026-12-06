@@ -310,6 +310,15 @@
       line-height: 1.15;
     }
 
+    .quote-arabic {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 20px;
+      line-height: 2;
+      text-align: center;
+      direction: rtl;
+      margin-bottom: 20px;
+    }
+
     .quote-text {
       font-family: 'Cormorant Garamond', serif;
       font-size: 18px;
@@ -371,31 +380,6 @@
     }
 
     /* ================= COUNTDOWN ================= */
-
-    /* TOMBOL SAVE THE DATE */
-    .btn-save-date {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 26px;
-      padding: 12px 24px;
-      background-color: var(--accent-gold);
-      color: #ffffff;
-      border-radius: 50px;
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-decoration: none;
-      box-shadow: 0 8px 20px rgba(176, 141, 87, 0.35);
-      transition: transform 0.25s ease, background-color 0.25s ease;
-    }
-
-    .btn-save-date:hover {
-      background-color: #9a7946;
-      transform: translateY(-2px);
-    }
-    
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -425,6 +409,30 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       opacity: 0.75;
+    }
+
+    /* TOMBOL SAVE THE DATE */
+    .btn-save-date {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 26px;
+      padding: 12px 24px;
+      background-color: var(--accent-gold);
+      color: #ffffff;
+      border-radius: 50px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(176, 141, 87, 0.35);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-save-date:hover {
+      background-color: #9a7946;
+      transform: translateY(-2px);
     }
 
     /* ================= KARTU ACARA ================= */
@@ -470,7 +478,7 @@
       color: #ffffff;
     }
 
- /* ================= GALERI 3 KOLOM + LIGHTBOX ================= */
+    /* ================= GALERI 3 KOLOM + LIGHTBOX ================= */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -572,6 +580,7 @@
 
     .lightbox-prev { left: 16px; }
     .lightbox-next { right: 16px; }
+
     /* ================= AMPLOP DIGITAL ================= */
     .gift-card {
       background: linear-gradient(135deg, #272422 0%, #3d3733 100%);
@@ -734,7 +743,7 @@
       line-height: 1.5;
     }
 
-   /* PIRINGAN MUSIK + EFEK PLAY/PAUSE */
+    /* PIRINGAN MUSIK + EFEK PLAY/PAUSE */
     .music-disc {
       position: fixed;
       bottom: 22px;
@@ -761,7 +770,6 @@
       transform: scale(0.92);
     }
 
-    /* Lapisan piringan yang berputar */
     .disc-spinner {
       position: absolute;
       inset: 0;
@@ -775,7 +783,6 @@
       animation: spinDisc 3.5s linear infinite;
     }
 
-    /* Efek gelombang denyut saat lagu menyala */
     .music-disc.playing {
       animation: pulseDisc 1.8s infinite;
     }
@@ -791,7 +798,6 @@
       100% { box-shadow: 0 0 0 0 rgba(39, 92, 28, 0); }
     }
 
-    /* Ikon Play & Pause di tengah piringan */
     .disc-status-icon {
       position: relative;
       z-index: 2;
@@ -808,14 +814,6 @@
     .music-disc.playing .icon-pause { display: block; }
     .music-disc:not(.playing) .icon-play { display: block; }
     .music-disc:not(.playing) .icon-pause { display: none; }
-
-    footer {
-      text-align: center;
-      padding: 32px 20px 60px;
-      background: var(--bg-dark);
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 12px;
-    }
 
     /* ================= PANEL ADMIN / EDITOR (?edit=1) ================= */
     .admin-fab {
@@ -1000,16 +998,6 @@
       margin: 10px 0;
       color: var(--text-main);
     }
-
-    .quote-arabic {
-  font-family: 'Amiri', 'Traditional Arabic', serif;
-  font-size: 20px;
-  line-height: 2;
-  text-align: center;
-  direction: rtl;
-  margin-bottom: 20px;
-}
-
   </style>
 </head>
 <body>
@@ -1042,11 +1030,11 @@
 
     <!-- 2. HERO SECTION -->
     <header class="hero-section">
-      <div class="hero-bg"></div>
+      <div class="hero-bg" id="hero-bg"></div>
       <div class="hero-content">
         <div class="hero-caption ppt-anim ppt-fade-up">The Wedding Of</div>
         <h2 class="hero-names ppt-anim ppt-slide-right delay-1" id="disp-hero-names">Naomi<br>Ethan</h2>
-        <div class="hero-date ppt-anim ppt-fade-up delay-2" id="disp-hero-date">Minggu, 27 Juli 2026</div>
+        <div class="hero-date ppt-anim ppt-fade-up delay-2" id="disp-hero-date">Minggu, 27 Juli 2027</div>
       </div>
 
       <div class="slant-divider-back"></div>
@@ -1054,23 +1042,19 @@
     </header>
 
     <!-- 3. AYAT / KUTIPAN -->
-<section>
-  <div class="ppt-anim ppt-zoom-in">
-
-    <p class="quote-arabic" dir="rtl" id="disp-quote-arabic">
-      وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
-    </p>
-
-    <p class="quote-text" id="disp-quote">
-      "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang."
-    </p>
-
-    <div class="quote-source ppt-anim ppt-fade-up delay-2" id="disp-quote-src">
-      QS. AR-RUM : 21
-    </div>
-
-  </div>
-</section>
+    <section>
+      <div class="ppt-anim ppt-zoom-in">
+        <p class="quote-arabic" dir="rtl" id="disp-quote-arabic">
+          وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+        </p>
+        <p class="quote-text" id="disp-quote">
+          "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang."
+        </p>
+        <div class="quote-source ppt-anim ppt-fade-up delay-2" id="disp-quote-src">
+          QS. AR-RUM : 21
+        </div>
+      </div>
+    </section>
 
     <!-- 4. PROFIL MEMPELAI -->
     <section class="section-soft">
@@ -1086,14 +1070,14 @@
       <div class="ampersand ppt-anim ppt-zoom-in floating">&amp;</div>
 
       <div class="couple-card ppt-anim ppt-slide-right delay-2">
-        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Mempelai Pria" class="couple-photo" id="disp-groom-photo">
+        <img src="gambar/pria.jpg" alt="Mempelai Pria" class="couple-photo" id="disp-groom-photo">
         <h4 class="couple-name" id="disp-groom-full">Ethan Pratama Wijaya, S.T</h4>
         <p class="couple-parents" id="disp-groom-parents">Putra Kedua dari<br>Bapak Ir. Budi Wijaya &amp; Ibu Ratna Sari</p>
       </div>
     </section>
 
     <!-- 5. HITUNG MUNDUR -->
-    <section class="section-dark">
+    <section class="section-dark" style="text-align: center;">
       <div class="section-tag ppt-anim ppt-fade-up">Menuju Hari Bahagia</div>
       <h3 class="section-heading ppt-anim ppt-fade-up delay-1" style="color: #fff;">Hitung Mundur Acara</h3>
       
@@ -1126,7 +1110,6 @@
         </svg>
         Save the Date
       </a>
-      
     </section>
 
     <!-- 6. DETAIL ACARA -->
@@ -1137,7 +1120,7 @@
       <div class="event-card ppt-anim ppt-flip delay-2">
         <h4 class="event-title">Akad Nikah</h4>
         <p class="event-detail">
-          <strong id="disp-akad-date">Minggu, 27 Juli 2026</strong><br>
+          <strong id="disp-akad-date">Minggu, 27 Juli 2027</strong><br>
           <span id="disp-akad-time">Pukul 08.00 – 10.00 WIB</span><br><br>
           <strong id="disp-akad-place">Masjid Agung Baitussalam</strong><br>
           <span id="disp-akad-address">Jl. Jenderal Sudirman No. 45, Purwokerto</span>
@@ -1148,7 +1131,7 @@
       <div class="event-card ppt-anim ppt-flip delay-3">
         <h4 class="event-title">Resepsi Pernikahan</h4>
         <p class="event-detail">
-          <strong id="disp-resepsi-date">Minggu, 27 Juli 2026</strong><br>
+          <strong id="disp-resepsi-date">Minggu, 27 Juli 2027</strong><br>
           <span id="disp-resepsi-time">Pukul 11.00 – 14.00 WIB</span><br><br>
           <strong id="disp-resepsi-place">Grand Ballroom Hotel Aston</strong><br>
           <span id="disp-resepsi-address">Jl. Overste Isdiman No. 33, Purwokerto</span>
@@ -1157,18 +1140,18 @@
       </div>
     </section>
 
-<!-- 7. GALERI FOTO (6 FOTO) -->
+    <!-- 7. GALERI FOTO (6 FOTO) -->
     <section class="section-soft">
       <div class="section-tag ppt-anim ppt-fade-up">Momen Indah</div>
       <h3 class="section-heading ppt-anim ppt-fade-up delay-1">Galeri Prewedding</h3>
 
       <div class="gallery-grid ppt-anim ppt-fade-up delay-2" id="gallery-grid">
-       <img id="gal-1" src="gambar/prewed1.jpg" alt="Prewedding 1" onclick="openLightbox(0)">
-        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="Prewedding 2" onclick="openLightbox(1)">
-        <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="Prewedding 3" onclick="openLightbox(2)">
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Prewedding 4" onclick="openLightbox(3)">
-        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Prewedding 5" onclick="openLightbox(4)">
-        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="Prewedding 6" onclick="openLightbox(5)">
+        <img id="gal-1" src="gambar/prewed1.jpg" alt="Prewedding 1" onclick="openLightbox(0)">
+        <img id="gal-2" src="gambar/prewed2.jpg" alt="Prewedding 2" onclick="openLightbox(1)">
+        <img id="gal-3" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="Prewedding 3" onclick="openLightbox(2)">
+        <img id="gal-4" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Prewedding 4" onclick="openLightbox(3)">
+        <img id="gal-5" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Prewedding 5" onclick="openLightbox(4)">
+        <img id="gal-6" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="Prewedding 6" onclick="openLightbox(5)">
       </div>
     </section>
 
@@ -1235,15 +1218,7 @@
         <button type="submit" class="btn-submit">Kirim Ucapan</button>
       </form>
 
-      <div class="wish-list ppt-anim ppt-fade-up delay-3" id="wish-list">
-        <div class="wish-item">
-          <div class="wish-header">
-            <span class="wish-sender">ANAK CERDAS PML</span>
-            <span class="wish-badge">Hadir</span>
-          </div>
-          <p class="wish-msg">Selamat menempuh hidup baru! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</p>
-        </div>
-      </div>
+      <div class="wish-list ppt-anim ppt-fade-up delay-3" id="wish-list"></div>
     </section>
 
     <footer style="padding: 48px 24px 70px; background: var(--bg-dark); text-align: center; color: #ffffff;">
@@ -1252,7 +1227,7 @@
       </p>
       
       <p class="font-serif" id="disp-footer-names" style="font-size: 36px; line-height: 1.1; color: #fff; margin-bottom: 16px;">
-        Naomi &amp; Yanto
+        Naomi &amp; Ethan
       </p>
       
       <p style="font-size: 13px; color: rgba(255, 255, 255, 0.75); line-height: 1.6; max-width: 320px; margin: 0 auto 28px;">
@@ -1266,24 +1241,19 @@
       </p>
     </footer>
 
-<div class="music-disc" id="music-disc" onclick="toggleMusic()" title="Putar / Jeda Musik">
-      <!-- Lapisan Piringan Berputar -->
+    <div class="music-disc" id="music-disc" onclick="toggleMusic()" title="Putar / Jeda Musik">
       <div class="disc-spinner">
         <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
           <circle cx="21" cy="21" r="17" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-dasharray="18 8"/>
           <circle cx="21" cy="21" r="13" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-dasharray="10 12"/>
-          <!-- Kilau cahaya piringan agar putarannya terlihat jelas -->
           <path d="M21 4 A17 17 0 0 1 36 14" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </div>
 
-      <!-- Ikon Status Play / Pause di Tengah -->
       <div class="disc-status-icon">
-        <!-- Ikon Play (Muncul saat musik dijeda) -->
         <svg class="icon-play" width="11" height="11" viewBox="0 0 24 24" fill="#ffffff" style="margin-left: 1.5px;">
           <polygon points="5 3 19 12 5 21 5 3"></polygon>
         </svg>
-        <!-- Ikon Pause (Muncul saat musik berputar) -->
         <svg class="icon-pause" width="11" height="11" viewBox="0 0 24 24" fill="#ffffff">
           <rect x="6" y="4" width="4" height="16" rx="1"></rect>
           <rect x="14" y="4" width="4" height="16" rx="1"></rect>
@@ -1348,7 +1318,7 @@
           <div class="tab-pane" id="tab-acara">
             <div class="field-group">
               <label>Teks Tanggal Utama (Hero)</label>
-              <input type="text" id="in-hero-date" placeholder="Minggu, 27 Juli 2026">
+              <input type="text" id="in-hero-date" placeholder="Minggu, 27 Juli 2027">
             </div>
             <div class="field-group">
               <label>Waktu Hitung Mundur (YYYY-MM-DDTHH:MM)</label>
@@ -1357,7 +1327,7 @@
             <hr style="border: 0; border-top: 1px solid #eee; margin: 16px 0;">
             <div class="field-group">
               <label>Tanggal & Jam Akad</label>
-              <input type="text" id="in-akad-date" placeholder="Minggu, 27 Juli 2026">
+              <input type="text" id="in-akad-date" placeholder="Minggu, 27 Juli 2027">
               <input type="text" id="in-akad-time" style="margin-top:6px;" placeholder="Pukul 08.00 – 10.00 WIB">
             </div>
             <div class="field-group">
@@ -1369,7 +1339,7 @@
             <hr style="border: 0; border-top: 1px solid #eee; margin: 16px 0;">
             <div class="field-group">
               <label>Tanggal & Jam Resepsi</label>
-              <input type="text" id="in-resepsi-date" placeholder="Minggu, 27 Juli 2026">
+              <input type="text" id="in-resepsi-date" placeholder="Minggu, 27 Juli 2027">
               <input type="text" id="in-resepsi-time" style="margin-top:6px;" placeholder="Pukul 11.00 – 14.00 WIB">
             </div>
             <div class="field-group">
@@ -1408,9 +1378,6 @@
               Ketik nama tamu di atas untuk membuat link otomatis...
             </div>
             <button type="button" class="btn-submit" onclick="copyGeneratedLink(this)">Salin Link Undangan Tamu</button>
-            <p style="font-size:11px; color:var(--text-muted); margin-top:12px; line-height:1.5;">
-              <strong>Tips Bisnis:</strong> Klik tombol <em>Download HTML Klien</em> di bawah untuk menyimpan file HTML baru yang sudah berisi semua data pengantin ini, lalu upload ke hosting/domain klien.
-            </p>
           </div>
         </div>
 
@@ -1427,7 +1394,6 @@
   </div>
 
   <script>
-    // DATA DEFAULT UNDANGAN (BISA DIUBAH LEWAT PANEL EDITOR)
     const defaultData = {
       brideNick: "Naomi",
       brideFull: "Naomi Putri Azzahra, S.Ars",
@@ -1436,13 +1402,13 @@
       groomFull: "Ethan Pratama Wijaya, S.T",
       groomParents: "Putra Kedua dari Bapak Ir. Budi Wijaya & Ibu Ratna Sari",
       heroDate: "Minggu, 27 Juli 2027",
-     countdownDate: "2027-07-27T08:00",
-      akadDate: "Minggu, 27 Juli 2026",
+      countdownDate: "2027-07-27T08:00",
+      akadDate: "Minggu, 27 Juli 2027",
       akadTime: "Pukul 08.00 – 10.00 WIB",
       akadPlace: "Masjid Agung Baitussalam",
       akadAddress: "Jl. Jenderal Sudirman No. 45, Purwokerto",
       akadMap: "https://maps.google.com",
-      resepsiDate: "Minggu, 27 Juli 2026",
+      resepsiDate: "Minggu, 27 Juli 2027",
       resepsiTime: "Pukul 11.00 – 14.00 WIB",
       resepsiPlace: "Grand Ballroom Hotel Aston",
       resepsiAddress: "Jl. Overste Isdiman No. 33, Purwokerto",
@@ -1455,7 +1421,6 @@
       bank2Holder: "a.n. Ethan Pratama Wijaya"
     };
 
-    // Muat data tersimpan dari localStorage jika ada
     let weddingData = JSON.parse(localStorage.getItem('wedding_custom_data')) || { ...defaultData };
 
     function renderWeddingData() {
@@ -1508,25 +1473,13 @@
         }
       }
 
+      updateGoogleCalendarLink();
     }
 
-    renderWeddingData()
-
-    // CEK PARAMETER URL (?to= dan ?edit=1)
-    const urlParams = new URLSearchParams(window.location.search);
-    const guestParam = urlParams.get('to');
-    if (guestParam) {
-      document.getElementById('guest-name-cover').textContent = guestParam;
-      document.getElementById('sender-name').value = guestParam;
-    }
-
-    if (urlParams.get('edit') === '1') {
-      document.getElementById('admin-fab').style.display = 'flex';
-
-    // Buat link otomatis Google Calendar
+    function updateGoogleCalendarLink() {
       const startObj = new Date(weddingData.countdownDate);
       if (!isNaN(startObj.getTime())) {
-        const endObj = new Date(startObj.getTime() + 4 * 60 * 60 * 1000); // Durasi acara 4 jam
+        const endObj = new Date(startObj.getTime() + 4 * 60 * 60 * 1000);
         const formatGCalDate = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 
         const eventTitle = encodeURIComponent(`Pernikahan ${weddingData.brideNick} & ${weddingData.groomNick}`);
@@ -1540,6 +1493,20 @@
         const calBtn = document.getElementById('btn-google-calendar');
         if (calBtn) calBtn.href = gCalUrl;
       }
+    }
+
+    renderWeddingData();
+
+    // CEK PARAMETER URL (?to= dan ?edit=1)
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestParam = urlParams.get('to');
+    if (guestParam) {
+      document.getElementById('guest-name-cover').textContent = guestParam;
+      document.getElementById('sender-name').value = guestParam;
+    }
+
+    if (urlParams.get('edit') === '1') {
+      document.getElementById('admin-fab').style.display = 'flex';
     }
 
     // FUNGSI PANEL ADMIN
@@ -1588,6 +1555,7 @@
 
     function saveAndApplyChanges() {
       weddingData = {
+        ...weddingData,
         brideNick: document.getElementById('in-bride-nick').value || defaultData.brideNick,
         brideFull: document.getElementById('in-bride-full').value || defaultData.brideFull,
         brideParents: document.getElementById('in-bride-parents').value || defaultData.brideParents,
@@ -1641,11 +1609,9 @@
       }
     }
 
-    // EXPORT / DOWNLOAD FILE HTML PERMANEN UNTUK KLIEN
     function exportClientHTML() {
       saveAndApplyChanges();
       let htmlSource = document.documentElement.outerHTML;
-      // Ganti defaultData di dalam file yang diunduh dengan data terbaru klien
       htmlSource = htmlSource.replace(
         /const defaultData = \{[\s\S]*?\};/,
         `const defaultData = ${JSON.stringify(weddingData, null, 2)};`
@@ -1714,7 +1680,7 @@
       document.getElementById('progress-bar').style.width = scrollPercent + '%';
     });
 
-    // HITUNG MUNDUR DINAMIS SESUAI INPUT EDITOR
+    // HITUNG MUNDUR DINAMIS
     setInterval(() => {
       const targetDate = new Date(weddingData.countdownDate).getTime();
       const now = new Date().getTime();
@@ -1764,8 +1730,7 @@
       }
     });
 
-    // KIRIM UCAPAN
-    // 9. DATABASE UCAPAN REAL-TIME (GOOGLE SHEETS)
+    // DATABASE UCAPAN REAL-TIME (GOOGLE SHEETS)
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyPtdirq92PZtM6OujXvfX7FJDmFmgN2VT2NIA0VV98woEDPrtFVLc3fUMaMxbhtkq1/exec";
 
     async function renderWishes() {
@@ -1873,14 +1838,12 @@
       document.getElementById('lightbox-counter').textContent = `${currentSlideIndex + 1} / ${images.length}`;
     }
 
-    // Navigasi tombol keyboard (Panah Kiri/Kanan & Esc)
     document.addEventListener('keydown', (e) => {
       if (!document.getElementById('lightbox-modal').classList.contains('active')) return;
       if (e.key === 'ArrowRight') changeSlide(1);
       if (e.key === 'ArrowLeft') changeSlide(-1);
       if (e.key === 'Escape') closeLightbox();
     });
-
   </script>
 </body>
 </html>
