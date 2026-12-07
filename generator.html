@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generator Link Undangan & WhatsApp</title>
+  <title>Generator Link Undangan & WhatsApp - Vespera Invitation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -15,7 +15,7 @@
   <!-- Header -->
   <header class="bg-sky-800 text-white py-6 px-4 shadow-md">
     <div class="max-w-3xl mx-auto">
-      <p class="text-xs uppercase tracking-widest text-sky-200 mb-1">Dashboard Klien</p>
+      <p class="text-xs uppercase tracking-widest text-sky-200 mb-1">Vespera Invitation</p>
       <h1 class="text-2xl font-bold">Generator Link Tamu & WhatsApp</h1>
       <p class="text-xs text-sky-100 mt-1">Buat tautan undangan personal untuk setiap tamu dan kirim langsung via WhatsApp.</p>
     </div>
@@ -29,8 +29,8 @@
 
       <div>
         <label class="block text-xs font-semibold text-slate-600 mb-1">Link Utama Undangan</label>
-        <input type="url" id="base-url" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-sky-600 bg-slate-50" placeholder="https://domainanda.com/ucok-butet">
-        <p class="text-[11px] text-slate-400 mt-1">Pastikan menggunakan link undangan yang sudah online (tanpa tanda <code>?to=...</code>).</p>
+        <input type="url" id="base-url" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-sky-600 bg-slate-50" placeholder="https://vesperainvitation.vercel.app/">
+        <p class="text-[11px] text-slate-400 mt-1">Otomatis dibersihkan tanpa <code>index.html</code> agar banner gambar WhatsApp muncul besar.</p>
       </div>
 
       <div>
@@ -51,7 +51,7 @@
 
       <div>
         <label class="block text-xs font-semibold text-slate-600 mb-1">Ketik atau Tempel Daftar Nama (1 baris = 1 tamu)</label>
-        <textarea id="guest-input" rows="5" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-sky-600" placeholder="Contoh:&#10;Budi Santoso & Partner&#10;Dr. Rina Wijaya&#10;Keluarga Besar Bpk. Ahmad&#10;Teman-teman Alumni 2020"></textarea>
+        <textarea id="guest-input" rows="5" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-sky-600" placeholder="Contoh:&#10;Budi Santoso & Partner&#10;Dr. Rina Wijaya&#10;Keluarga Besar Bpk. Ahmad"></textarea>
       </div>
 
       <div class="flex flex-wrap gap-2">
@@ -74,20 +74,14 @@
         <input type="text" id="search-guest" oninput="renderGuests()" placeholder="Cari nama tamu..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-sky-600 w-40 sm:w-52">
       </div>
 
-      <div id="guest-list" class="space-y-3">
-        <!-- Daftar tamu dirender oleh JavaScript -->
-      </div>
+      <div id="guest-list" class="space-y-3"></div>
     </section>
 
   </main>
 
   <script>
-    
-    // =====================================================================
-    // KONFIGURASI DEFAULT KLIEN (Sesuaikan per pesanan pelanggan)
-    // =====================================================================
-    const STORAGE_KEY = 'wedding_guest_generator_naomi_ethan';
-    const DEFAULT_BASE_URL = window.location.href.replace(/generator(\.html)?.*$/i, '');
+    const STORAGE_KEY = 'vespera_guest_generator_v2';
+    const DEFAULT_BASE_URL = window.location.href.replace(/generator(\.html)?.*$/i, '').replace(/index\.html$/i, '');
     const DEFAULT_TEMPLATE = `Kepada Yth.
 Bapak/Ibu/Saudara/i
 *{nama}*
@@ -107,14 +101,17 @@ Wassalamu’alaikum Warahmatullahi Wabarakatuh.`;
 
     let guests = [];
 
-    // Inisialisasi saat halaman dimuat
+    function cleanBaseUrl(url) {
+      return url.split('?')[0].replace(/index\.html$/i, '');
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      document.getElementById('base-url').value = saved.baseUrl || DEFAULT_BASE_URL;
+      const initialUrl = cleanBaseUrl(saved.baseUrl || DEFAULT_BASE_URL);
+      document.getElementById('base-url').value = initialUrl;
       document.getElementById('msg-template').value = saved.template || DEFAULT_TEMPLATE;
       guests = saved.guests || [];
 
-      // Simpan otomatis saat URL dasar atau template pesan diubah
       document.getElementById('base-url').addEventListener('input', () => { saveState(); renderGuests(); });
       document.getElementById('msg-template').addEventListener('input', saveState);
 
@@ -123,7 +120,7 @@ Wassalamu’alaikum Warahmatullahi Wabarakatuh.`;
 
     function saveState() {
       const state = {
-        baseUrl: document.getElementById('base-url').value.trim(),
+        baseUrl: cleanBaseUrl(document.getElementById('base-url').value.trim()),
         template: document.getElementById('msg-template').value,
         guests: guests
       };
@@ -162,9 +159,8 @@ Wassalamu’alaikum Warahmatullahi Wabarakatuh.`;
     }
 
     function buildPersonalLink(guestName) {
-      let base = document.getElementById('base-url').value.trim() || DEFAULT_BASE_URL;
-      // Hapus parameter query lama jika klien tidak sengaja menempelkannya
-      base = base.split('?')[0];
+      let base = cleanBaseUrl(document.getElementById('base-url').value.trim() || DEFAULT_BASE_URL);
+      if (!base.endsWith('/')) base += '/';
       return `${base}?to=${encodeURIComponent(guestName)}`;
     }
 
